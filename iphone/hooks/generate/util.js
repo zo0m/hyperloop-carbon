@@ -838,10 +838,8 @@ function generateInstanceMethod (state, json, method) {
 		prefix = 'this';
 	}
 	if (method.arguments.length) {
-		code.push('\t\t\t'+prefix+'.$private.' + method.name + ' = '+prefix+'.$private.' + method.name + ' || [];');
-		method.arguments.forEach(function (arg, i) {
-			code.push('\t\t\t'+prefix+'.$private.' + method.name + '.push(_' + arg.name + ');');
-		});
+		var names = method.arguments.map(function (arg) { return '_' + arg.name; });
+		code.push('\t\t\t$arguments.keep(' + prefix + ', \'' + method.name + '\', [' + names.join(', ') + ']);');
 	}
 
 	if (!returnsObject) {

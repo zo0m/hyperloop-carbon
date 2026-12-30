@@ -67,6 +67,9 @@ jobs:
         rm -rf node_modules/findit/test
         rm -rf package-lock.json
 
+    - name: Test generated code
+      run: node --test iphone/tests/generate/*.test.js
+
     - run: npm i -g titanium
       name: Install Titanium CLI
 
